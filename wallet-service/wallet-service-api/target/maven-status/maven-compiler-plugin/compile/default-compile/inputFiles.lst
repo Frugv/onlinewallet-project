@@ -1,0 +1,16 @@
+C:\Users\ireznikov\Project\onlinewallet-project\wallet-service\wallet-service-api\src\main\java\org\project\walletapi\api\feignclient\WalletFeignClient.java
+C:\Users\ireznikov\Project\onlinewallet-project\wallet-service\wallet-service-api\src\main\java\org\project\walletapi\api\restapi\AuthRestApi.java
+C:\Users\ireznikov\Project\onlinewallet-project\wallet-service\wallet-service-api\src\main\java\org\project\walletapi\api\restapi\PaymentRestApi.java
+C:\Users\ireznikov\Project\onlinewallet-project\wallet-service\wallet-service-api\src\main\java\org\project\walletapi\api\restapi\WalletRestApi.java
+C:\Users\ireznikov\Project\onlinewallet-project\wallet-service\wallet-service-api\src\main\java\org\project\walletapi\database\entity\enums\TransactionType.java
+C:\Users\ireznikov\Project\onlinewallet-project\wallet-service\wallet-service-api\src\main\java\org\project\walletapi\database\entity\enums\WalletType.java
+C:\Users\ireznikov\Project\onlinewallet-project\wallet-service\wallet-service-api\src\main\java\org\project\walletapi\domain\request\AmountRequest.java
+C:\Users\ireznikov\Project\onlinewallet-project\wallet-service\wallet-service-api\src\main\java\org\project\walletapi\domain\request\AuthRequest.java
+C:\Users\ireznikov\Project\onlinewallet-project\wallet-service\wallet-service-api\src\main\java\org\project\walletapi\domain\request\CreateWalletRequest.java
+C:\Users\ireznikov\Project\onlinewallet-project\wallet-service\wallet-service-api\src\main\java\org\project\walletapi\domain\request\LoginRequest.java
+C:\Users\ireznikov\Project\onlinewallet-project\wallet-service\wallet-service-api\src\main\java\org\project\walletapi\domain\request\TransferRequest.java
+C:\Users\ireznikov\Project\onlinewallet-project\wallet-service\wallet-service-api\src\main\java\org\project\walletapi\domain\response\AuthResponse.java
+C:\Users\ireznikov\Project\onlinewallet-project\wallet-service\wallet-service-api\src\main\java\org\project\walletapi\domain\response\ErrorResponse.java
+C:\Users\ireznikov\Project\onlinewallet-project\wallet-service\wallet-service-api\src\main\java\org\project\walletapi\domain\response\TransferResponse.java
+C:\Users\ireznikov\Project\onlinewallet-project\wallet-service\wallet-service-api\src\main\java\org\project\walletapi\domain\response\ValidationErrorResponse.java
+C:\Users\ireznikov\Project\onlinewallet-project\wallet-service\wallet-service-api\src\main\java\org\project\walletapi\domain\response\WalletResponse.java

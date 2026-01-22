@@ -1,0 +1,12 @@
+C:\Users\ireznikov\Project\onlinewallet-project\owner-service\owner-service-api\src\main\java\org\project\ownerapi\api\feignclient\OwnerFeignClient.java
+C:\Users\ireznikov\Project\onlinewallet-project\owner-service\owner-service-api\src\main\java\org\project\ownerapi\api\restapi\DocumentRestApi.java
+C:\Users\ireznikov\Project\onlinewallet-project\owner-service\owner-service-api\src\main\java\org\project\ownerapi\api\restapi\OwnerRestApi.java
+C:\Users\ireznikov\Project\onlinewallet-project\owner-service\owner-service-api\src\main\java\org\project\ownerapi\database\entity\enums\DocumentType.java
+C:\Users\ireznikov\Project\onlinewallet-project\owner-service\owner-service-api\src\main\java\org\project\ownerapi\domain\request\CreateDocumentRequest.java
+C:\Users\ireznikov\Project\onlinewallet-project\owner-service\owner-service-api\src\main\java\org\project\ownerapi\domain\request\CreateOwnerRequest.java
+C:\Users\ireznikov\Project\onlinewallet-project\owner-service\owner-service-api\src\main\java\org\project\ownerapi\domain\request\UpdateDocumentRequest.java
+C:\Users\ireznikov\Project\onlinewallet-project\owner-service\owner-service-api\src\main\java\org\project\ownerapi\domain\request\UpdateOwnerRequest.java
+C:\Users\ireznikov\Project\onlinewallet-project\owner-service\owner-service-api\src\main\java\org\project\ownerapi\domain\response\DocumentResponse.java
+C:\Users\ireznikov\Project\onlinewallet-project\owner-service\owner-service-api\src\main\java\org\project\ownerapi\domain\response\ErrorResponse.java
+C:\Users\ireznikov\Project\onlinewallet-project\owner-service\owner-service-api\src\main\java\org\project\ownerapi\domain\response\OwnerResponse.java
+C:\Users\ireznikov\Project\onlinewallet-project\owner-service\owner-service-api\src\main\java\org\project\ownerapi\domain\response\ValidationErrorResponse.java
