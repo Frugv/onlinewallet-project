@@ -5,9 +5,11 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import org.project.ownerapi.domain.request.CreateFilterOwnerRequest;
 import org.project.ownerapi.domain.request.CreateOwnerRequest;
 import org.project.ownerapi.domain.request.UpdateOwnerRequest;
 import org.project.ownerapi.domain.response.OwnerResponse;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -94,4 +96,17 @@ public interface OwnerRestApi {
 
     @GetMapping("/internal/{ownerId}")
     boolean existsByOwnerId(@PathVariable("ownerId") UUID ownerId);
+
+    @Operation(
+            summary = "Find all exiting owners by filter",
+            description = "GET method find all exiting owners by filter"
+    )
+    @ApiResponses(value = {
+            @ApiResponse(
+                    responseCode = "200",
+                    description = "Owners find"
+            )
+    })
+    @GetMapping("/search")
+    List<OwnerResponse> findAllOwnersByFilter(@ParameterObject CreateFilterOwnerRequest createFilterOwnerRequest);
 }

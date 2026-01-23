@@ -2,10 +2,11 @@ package org.project.ownerservice.controller;
 
 import lombok.RequiredArgsConstructor;
 import org.project.ownerapi.api.restapi.OwnerRestApi;
-import org.project.ownerapi.domain.request.UpdateOwnerRequest;
-import org.project.ownerservice.service.OwnerService;
+import org.project.ownerapi.domain.request.CreateFilterOwnerRequest;
 import org.project.ownerapi.domain.request.CreateOwnerRequest;
+import org.project.ownerapi.domain.request.UpdateOwnerRequest;
 import org.project.ownerapi.domain.response.OwnerResponse;
+import org.project.ownerservice.service.OwnerService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -48,5 +49,10 @@ public class OwnerController implements OwnerRestApi {
     @Override
     public boolean existsByOwnerId(UUID ownerId) {
         return ownerService.existsByOwnerId(ownerId);
+    }
+
+    @Override
+    public List<OwnerResponse> findAllOwnersByFilter(CreateFilterOwnerRequest createFilterOwnerRequest) {
+        return ownerService.findAllOwnersByFilter(createFilterOwnerRequest);
     }
 }

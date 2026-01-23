@@ -1,6 +1,7 @@
 package org.project.ownerservice.service.impl;
 
 import lombok.RequiredArgsConstructor;
+import org.project.ownerapi.domain.request.CreateFilterOwnerRequest;
 import org.project.ownerapi.domain.request.CreateOwnerRequest;
 import org.project.ownerapi.domain.request.UpdateOwnerRequest;
 import org.project.ownerapi.domain.response.OwnerResponse;
@@ -85,5 +86,12 @@ public class OwnerServiceImpl implements OwnerService {
     @Override
     public boolean existsByOwnerId(UUID ownerId) {
         return ownerRepository.existsOwnerById(ownerId);
+    }
+
+    @Override
+    public List<OwnerResponse> findAllOwnersByFilter(CreateFilterOwnerRequest createFilterOwnerRequest) {
+        return ownerRepository.findAllOwnersByFilter(createFilterOwnerRequest).stream()
+                .map(ownerToCreateOwnerResponseConverter::convert)
+                .toList();
     }
 }

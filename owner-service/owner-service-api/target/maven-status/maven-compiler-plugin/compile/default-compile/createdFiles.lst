@@ -11,3 +11,4 @@ org\project\ownerapi\database\entity\enums\DocumentType.class
 org\project\ownerapi\domain\request\CreateOwnerRequest.class
 org\project\ownerapi\domain\response\ErrorResponse$ErrorResponseBuilder.class
 org\project\ownerapi\domain\response\OwnerResponse.class
+org\project\ownerapi\domain\request\CreateFilterOwnerRequest.class

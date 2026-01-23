@@ -1,5 +1,6 @@
 package org.project.ownerservice.service;
 
+import org.project.ownerapi.domain.request.CreateFilterOwnerRequest;
 import org.project.ownerapi.domain.request.CreateOwnerRequest;
 import org.project.ownerapi.domain.request.UpdateOwnerRequest;
 import org.project.ownerapi.domain.response.OwnerResponse;
@@ -24,4 +25,6 @@ public interface OwnerService {
     void deleteOwner(UUID id);
 
     boolean existsByOwnerId(UUID ownerId);
+
+    List<OwnerResponse> findAllOwnersByFilter(CreateFilterOwnerRequest createFilterOwnerRequest);
 }
