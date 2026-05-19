@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5433/wallet
+    username: postgres
+    password: pass
+    driver-class-name: org.postgresql.Driver
+  liquibase:
+    change-log: /db.changelog/wallet-changelog-master.xml
+    default-schema: wallet
+
+interest:
+  accrual:
+    interest-monthly-rate: 10 # Указано число в %
+    interest-withdrawal-rate: 3 # Указано число в %
+    interest-transfer-rate: 4 # Указано число в %
+    default-user-id: 00000000-0000-0000-0000-000000000000
+    shedule:
+      cron: "0 0 1 1 * *" # Запускается каждый раз 1 числа в 01:00
+
+server:
+  port: 8083

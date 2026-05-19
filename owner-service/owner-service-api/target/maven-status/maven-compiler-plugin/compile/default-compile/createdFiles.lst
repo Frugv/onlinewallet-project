@@ -1,0 +1,13 @@
+org\project\ownerapi\domain\response\ErrorResponse.class
+org\project\ownerapi\domain\request\CreateDocumentRequest.class
+org\project\ownerapi\domain\request\UpdateDocumentRequest.class
+org\project\ownerapi\api\feignclient\OwnerFeignClient.class
+org\project\ownerapi\api\restapi\DocumentRestApi.class
+org\project\ownerapi\domain\response\DocumentResponse.class
+org\project\ownerapi\domain\request\UpdateOwnerRequest.class
+org\project\ownerapi\domain\response\ValidationErrorResponse.class
+org\project\ownerapi\api\restapi\OwnerRestApi.class
+org\project\ownerapi\database\entity\enums\DocumentType.class
+org\project\ownerapi\domain\request\CreateOwnerRequest.class
+org\project\ownerapi\domain\response\ErrorResponse$ErrorResponseBuilder.class
+org\project\ownerapi\domain\response\OwnerResponse.class
