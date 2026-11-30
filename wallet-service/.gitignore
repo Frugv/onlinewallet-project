@@ -1,0 +1,39 @@
+/ci-templates/
+
+/target/
+/security-application/target/
+/security-api/target/
+!.mvn/wrapper/maven-wrapper.jar
+.m2
+.flattened-pom.xml
+
+### Spring boot profiles ###
+*/src/main/resources/application-*.yml
+
+### LOGS ###
+catalina.base_IS_UNDEFINED/
+logs.base_IS_UNDEFINED/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+*.uml
+
+### NetBeans ###
+/nbproject/private/
+/build/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/

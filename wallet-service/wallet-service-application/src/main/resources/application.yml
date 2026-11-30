@@ -17,5 +17,9 @@ interest:
     shedule:
       cron: "0 0 1 1 * *" # Запускается каждый раз 1 числа в 01:00
 
+app:
+  security:
+    pin-key: lb8gHkaWBZSyShGOukRLEtSep7FSx0YugseXi00Ap2s=
+
 server:
   port: 8083
