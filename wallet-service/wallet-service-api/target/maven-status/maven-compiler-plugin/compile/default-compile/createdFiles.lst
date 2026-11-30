@@ -1,0 +1,17 @@
+org\project\wallet\domain\request\AuthRequest.class
+org\project\wallet\api\restapi\WalletRestApi.class
+org\project\wallet\domain\response\ErrorResponse.class
+org\project\wallet\database\entity\enums\TransactionType.class
+org\project\wallet\domain\request\CreateWalletRequest.class
+org\project\wallet\api\feignclient\WalletFeignClient.class
+org\project\wallet\api\restapi\PaymentRestApi.class
+org\project\wallet\domain\request\AmountRequest.class
+org\project\wallet\domain\response\ValidationErrorResponse.class
+org\project\wallet\domain\response\WalletResponse.class
+org\project\wallet\domain\request\TransferRequest.class
+org\project\wallet\domain\response\ErrorResponse$ErrorResponseBuilder.class
+org\project\wallet\api\restapi\AuthRestApi.class
+org\project\wallet\domain\request\LoginRequest.class
+org\project\wallet\domain\response\TransferResponse.class
+org\project\wallet\database\entity\enums\WalletType.class
+org\project\wallet\domain\response\AuthResponse.class

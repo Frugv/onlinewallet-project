@@ -1,0 +1,14 @@
+org\project\owner\domain\request\UpdateOwnerRequest.class
+org\project\owner\domain\request\UpdateDocumentRequest.class
+org\project\owner\domain\request\CreateFilterOwnerRequest.class
+org\project\owner\database\entity\enums\DocumentType.class
+org\project\owner\domain\response\ErrorResponse$ErrorResponseBuilder.class
+org\project\owner\domain\response\ErrorResponse.class
+org\project\owner\domain\response\DocumentResponse.class
+org\project\owner\domain\response\ValidationErrorResponse.class
+org\project\owner\api\feignclient\OwnerFeignClient.class
+org\project\owner\api\restapi\DocumentRestApi.class
+org\project\owner\api\restapi\OwnerRestApi.class
+org\project\owner\domain\request\CreateDocumentRequest.class
+org\project\owner\domain\request\CreateOwnerRequest.class
+org\project\owner\domain\response\OwnerResponse.class
