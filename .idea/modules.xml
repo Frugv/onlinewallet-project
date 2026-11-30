@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/owner-service/owner-service-application/owner-application.iml" filepath="$PROJECT_DIR$/owner-service/owner-service-application/owner-application.iml" />
+      <module fileurl="file://$PROJECT_DIR$/wallet-service/wallet-service-application/wallet-service-application.iml" filepath="$PROJECT_DIR$/wallet-service/wallet-service-application/wallet-service-application.iml" />
+    </modules>
+  </component>
+</project>

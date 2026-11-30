@@ -5,6 +5,14 @@
     <option name="originalFiles">
       <list>
         <option value="$PROJECT_DIR$/pom.xml" />
+        <option value="$PROJECT_DIR$/owner-service/pom.xml" />
+        <option value="$PROJECT_DIR$/wallet-service/pom.xml" />
+        <option value="$PROJECT_DIR$/owner-service/owner-service-api/pom.xml" />
+        <option value="$PROJECT_DIR$/owner-service/owner-service-application/pom.xml" />
+        <option value="$PROJECT_DIR$/wallet-service/wallet-service-api/pom.xml" />
+        <option value="$PROJECT_DIR$/wallet-service/wallet-service-application/pom.xml" />
+        <option value="$PROJECT_DIR$/base-service/base-api/pom.xml" />
+        <option value="$PROJECT_DIR$/base-service/pom.xml" />
       </list>
     </option>
   </component>

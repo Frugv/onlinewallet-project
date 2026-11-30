@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    password: pass
+    username: postgres
+    url: jdbc:postgresql://localhost:5434/document
+    driver-class-name: org.postgresql.Driver
+  liquibase:
+    change-log: classpath:/db.changelog/owner-changelog-master.xml
+    default-schema: owner
+
+server:
+    port: 8084

@@ -8,5 +8,6 @@
     <include file="create-table-wallet.sql" relativeToChangelogFile="true"></include>
     <include file="create-table-credentials.sql" relativeToChangelogFile="true"></include>
     <include file="create-table-transactions.sql" relativeToChangelogFile="true"></include>
+    <include file="add-column-encryptedpin-for-wallet.sql" relativeToChangelogFile="true"></include>
 
 </databaseChangeLog>
