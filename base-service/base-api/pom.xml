@@ -43,10 +43,17 @@
             <scope>provided</scope>
         </dependency>
 
-        <!-- Spring DOC -->
+        <!-- Swagger-аннотации для @Tag/@Operation/@ApiResponse. Только аннотации: UI тянет приложение, а не контракт. -->
+        <dependency>
+            <groupId>io.swagger.core.v3</groupId>
+            <artifactId>swagger-annotations-jakarta</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- springdoc-аннотация @ParameterObject. Реализация приходит в приложение вместе со стартером UI. -->
         <dependency>
             <groupId>org.springdoc</groupId>
-            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+            <artifactId>springdoc-openapi-starter-common</artifactId>
             <scope>provided</scope>
         </dependency>
     </dependencies>

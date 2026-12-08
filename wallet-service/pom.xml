@@ -7,8 +7,9 @@
     <parent>
         <groupId>org.project.build</groupId>
         <artifactId>base-build-parent</artifactId>
-        <version>0.0.1-SNAPSHOT</version>
-        <relativePath/>
+        <version>${revision}</version>
+        <!-- См. комментарий в owner-service/pom.xml: родитель читается с диска, а не из ~/.m2 -->
+        <relativePath>../base-service/base-build-parent/pom.xml</relativePath>
     </parent>
 
     <groupId>org.project.wallet</groupId>
@@ -35,6 +36,17 @@
                 <artifactId>cyclonedx-maven-plugin</artifactId>
                 <configuration>
                     <skipNotDeployed>false</skipNotDeployed>
+                </configuration>
+            </plugin>
+            <!--
+                Страховка от «тихих» тестов: если в модуле ничего не обнаружено — сборка красная.
+                Без этого опечатка в имени тест-класса молча роняет количество тестов до нуля.
+            -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <failIfNoTests>true</failIfNoTests>
                 </configuration>
             </plugin>
         </plugins>

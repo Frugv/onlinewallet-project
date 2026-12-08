@@ -1,0 +1,42 @@
+### Maven ###
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+.flattened-pom.xml
+.mvn/wrapper/maven-wrapper.properties.bak
+.m2/
+
+### IntelliJ IDEA ###
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+
+### Eclipse / STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### VS Code ###
+.vscode/
+
+### Logs ###
+*.log
+logs/
+catalina.base_IS_UNDEFINED/
+logs.base_IS_UNDEFINED/
+
+### OS ###
+.DS_Store
+Thumbs.db
+
+### Local env / secrets ###
+.env
+.env.local
+*.env.local

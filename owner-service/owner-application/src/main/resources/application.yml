@@ -1,12 +1,46 @@
 spring:
+  application:
+    name: owner-service
   datasource:
-    password: pass
-    username: postgres
+    # Значения ниже — только для локального запуска «с машины».
+    # В контейнере перекрываются переменными SPRING_DATASOURCE_URL / _USERNAME / _PASSWORD
+    # (см. docker-compose.yml).
     url: jdbc:postgresql://localhost:5434/document
+    username: postgres
+    password: pass
     driver-class-name: org.postgresql.Driver
   liquibase:
     change-log: classpath:/db.changelog/owner-changelog-master.xml
-    default-schema: owner
+    # default-schema здесь не задан намеренно: все SQL-изменения уже полностью квалифицированы
+    # схемой owner (CREATE SCHEMA / CREATE TABLE owner.*), а служебная таблица DATABASECHANGELOG
+    # при default-schema пыталась бы создаться внутри owner ещё до того, как этот changeset отработает,
+    # и Liquibase падал с "schema owner does not exist". Служебные таблицы живут в public.
+  jpa:
+    properties:
+      hibernate:
+        # Таблицы созданы в схеме owner, а сущности JPA имени схему не указывают.
+        # Без default_schema Hibernate генерирует «insert into owner» и PostgreSQL ищет
+        # таблицу в public. Схема задаётся здесь, а не в JDBC URL (currentSchema), иначе
+        # Liquibase снова начал бы создавать DATABASECHANGELOG внутри owner.
+        default_schema: owner
 
 server:
-    port: 8084
+  port: 8084
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+      probes:
+        enabled: true
+  info:
+    env:
+      enabled: true
+
+logging:
+  level:
+    org.project: INFO
