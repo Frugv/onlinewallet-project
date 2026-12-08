@@ -163,23 +163,6 @@ java -jar owner-service/owner-application/target/owner-application-0.0.1-SNAPSHO
 
 ---
 
-## Проверенные сценарии
-
-```bash
-# здоровье
-curl -s http://localhost:8083/actuator/health/readiness
-curl -s http://localhost:8084/actuator/health/readiness
-
-# создать владельца
-curl -s -X POST http://localhost:8084/owners -H 'Content-Type: application/json' \
-  -d '{"authId":"<uuid>","firstName":"Ivan","lastName":"Petrov",
-       "birthDate":"1990-05-01","email":"ivan@example.com",
-       "phoneNumber":"89998887765","address":"Moscow"}'
-
-# создать кошелёк (wallet вызывает owner-service по Feign и проверяет существование владельца)
-curl -s -X POST http://localhost:8083/wallets -H 'Content-Type: application/json' \
-  -d '{"userId":"<id владельца из ответа выше>","pin":"1234","walletType":"DEBIT","creditLine":0}'
-
 curl -s http://localhost:8083/wallets
 ```
 
