@@ -1,12 +1,31 @@
 spring:
+  application:
+    name: wallet-service
   datasource:
+    # Значения ниже — только для локального запуска «с машины».
+    # В контейнере перекрываются переменными SPRING_DATASOURCE_URL / _USERNAME / _PASSWORD
+    # (см. docker-compose.yml).
     url: jdbc:postgresql://localhost:5433/wallet
     username: postgres
     password: pass
     driver-class-name: org.postgresql.Driver
   liquibase:
-    change-log: /db.changelog/wallet-changelog-master.xml
-    default-schema: wallet
+    change-log: classpath:/db.changelog/wallet-changelog-master.xml
+    # default-schema здесь не задан намеренно: все SQL-изменения уже полностью квалифицированы
+    # схемой wallet (CREATE SCHEMA / CREATE TABLE wallet.*), а служебная таблица DATABASECHANGELOG
+    # при default-schema пыталась бы создаться внутри wallet ещё до того, как этот changeset отработает,
+    # и Liquibase падал с "schema wallet does not exist". Служебные таблицы живут в public.
+  jpa:
+    properties:
+      hibernate:
+        # Таблицы созданы в схеме wallet, а сущности JPA имени схему не указывают.
+        # Без default_schema Hibernate генерирует «select ... from wallet» и PostgreSQL ищет
+        # таблицу в public. Схема задаётся здесь, а не в JDBC URL (currentSchema), иначе
+        # Liquibase снова начал бы создавать DATABASECHANGELOG внутри wallet.
+        default_schema: wallet
+
+server:
+  port: 8083
 
 interest:
   accrual:
@@ -19,7 +38,26 @@ interest:
 
 app:
   security:
-    pin-key: lb8gHkaWBZSyShGOukRLEtSep7FSx0YugseXi00Ap2s=
+    # TODO OW-041: ключ не должен лежать в репозитории. Значение по умолчанию оставлено,
+    #  чтобы локальный запуск не сломался, а существующие зашифрованные PIN остались читаемыми —
+    #  поворот ключа делает уже сохранённые PIN невосстанавливаемыми.
+    #  В контейнере перекрывается переменной APP_SECURITY_PIN_KEY.
+    pin-key: ${APP_SECURITY_PIN_KEY:lb8gHkaWBZSyShGOukRLEtSep7FSx0YugseXi00Ap2s=}
 
-server:
-  port: 8083
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+      probes:
+        enabled: true
+  info:
+    env:
+      enabled: true
+
+logging:
+  level:
+    org.project: INFO

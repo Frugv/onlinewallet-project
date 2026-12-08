@@ -8,8 +8,13 @@
     <parent>
         <groupId>org.project.build</groupId>
         <artifactId>base-build-parent</artifactId>
-        <version>0.0.1-SNAPSHOT</version>
-        <relativePath/>
+        <version>${revision}</version>
+        <!--
+            Указываем путь явно: пустой <relativePath/> заставляет Maven искать родителя
+            только в локальном репозитории, и тогда сборка всего проекта одной командой из корня
+            требует предварительного mvn install у base-service.
+        -->
+        <relativePath>../base-service/base-build-parent/pom.xml</relativePath>
     </parent>
 
     <groupId>org.project.owner</groupId>
@@ -36,6 +41,17 @@
                 <artifactId>cyclonedx-maven-plugin</artifactId>
                 <configuration>
                     <skipNotDeployed>false</skipNotDeployed>
+                </configuration>
+            </plugin>
+            <!--
+                Страховка от «тихих» тестов: если в модуле ничего не обнаружено — сборка красная.
+                Без этого опечатка в имени тест-класса молча роняет количество тестов до нуля.
+            -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <failIfNoTests>true</failIfNoTests>
                 </configuration>
             </plugin>
         </plugins>

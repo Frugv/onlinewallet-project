@@ -20,6 +20,8 @@
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 
         <java.version>21</java.version>
+        <!-- release важнее source/target: он ещё и ограничивает JDK API, нельзя случайно вызвать то, чего нет в 21 -->
+        <maven.compiler.release>${java.version}</maven.compiler.release>
         <maven.compiler.source>${java.version}</maven.compiler.source>
         <maven.compiler.target>${java.version}</maven.compiler.target>
 
@@ -37,6 +39,10 @@
         <flatten-maven-plugin.version>1.8.0</flatten-maven-plugin.version>
         <cyclonedx-maven-plugin.version>2.9.1</cyclonedx-maven-plugin.version>
         <maven-jar-plugin.version>3.5.0</maven-jar-plugin.version>
+        <maven-surefire-plugin.version>3.2.5</maven-surefire-plugin.version>
+
+        <!-- Crypto -->
+        <bouncycastle.version>1.82</bouncycastle.version>
 
         <!-- Swagger -->
         <swagger-annotations.version>2.2.21</swagger-annotations.version>
@@ -105,6 +111,18 @@
                 <artifactId>swagger-annotations-jakarta</artifactId>
                 <version>${swagger-annotations.version}</version>
             </dependency>
+            <dependency>
+                <groupId>org.springdoc</groupId>
+                <artifactId>springdoc-openapi-starter-common</artifactId>
+                <version>${springdoc-openapi.version}</version>
+            </dependency>
+
+            <!-- Crypto: используется напрямую в wallet-application, поэтому объявлено явно, а не по транзитивности -->
+            <dependency>
+                <groupId>org.bouncycastle</groupId>
+                <artifactId>bcprov-jdk18on</artifactId>
+                <version>${bouncycastle.version}</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 
@@ -142,12 +160,35 @@
                     <configuration>
                         <archive>
                             <manifest>
-                                <mainClass>${start-class}</mainClass>
+                                <!-- mainClass сюда не пишет: исполняемый jar делает spring-boot-maven-plugin:repackage -->
                                 <addDefaultImplementationEntries>true</addDefaultImplementationEntries>
                                 <useUniqueVersions>false</useUniqueVersions>
                             </manifest>
                         </archive>
                     </configuration>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <version>${maven-surefire-plugin.version}</version>
+                </plugin>
+                <!--
+                    Мы не наследуемся от spring-boot-starter-parent, поэтому repackage нужно объявить самим.
+                    Без него собирается тонкий jar без Main-Class, который нельзя запустить через java -jar.
+                    Версия берётся из spring-boot-dependencies BOM.
+                -->
+                <plugin>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-maven-plugin</artifactId>
+                    <version>${spring-boot.version}</version>
+                    <executions>
+                        <execution>
+                            <id>repackage</id>
+                            <goals>
+                                <goal>repackage</goal>
+                            </goals>
+                        </execution>
+                    </executions>
                 </plugin>
                 <plugin>
                     <groupId>org.cyclonedx</groupId>
@@ -182,6 +223,14 @@
                         </goals>
                         <configuration>
                             <rules>
+                                <requireJavaVersion>
+                                    <version>[21,)</version>
+                                    <message>Проект собирается на JDK 21 или новее. Проверь JAVA_HOME (mvn -v).</message>
+                                </requireJavaVersion>
+                                <requireMavenVersion>
+                                    <version>[3.9.0,)</version>
+                                    <message>Нужен Maven 3.9 или новее.</message>
+                                </requireMavenVersion>
                                 <requireProperty>
                                     <property>revision</property>
                                     <regex>^[0-9]+\.[0-9]+\.[0-9]+(?:-[A-Za-z0-9][A-Za-z0-9.-]*)?$</regex>

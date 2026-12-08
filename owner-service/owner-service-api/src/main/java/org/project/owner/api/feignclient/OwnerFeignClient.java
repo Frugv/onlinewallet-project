@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 
 import java.util.UUID;
 
-@FeignClient(name = "owner-service", url = "http://localhost:8084")
+@FeignClient(name = "owner-service", url = "${integration.owner.url:http://localhost:8084}")
 public interface OwnerFeignClient {
 
     @GetMapping("/owners/internal/{ownerId}")

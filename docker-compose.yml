@@ -1,0 +1,97 @@
+name: onlinewallet
+
+# Полный локальный контур: две PostgreSQL + два приложения.
+#   docker compose up --build
+#
+# Схема БД намеренно НЕ управляется Hibernate (ddl-auto не выставлен) — единственная
+# владелица схемы это Liquibase.
+#
+# Имена переменных окружения подобраны так, чтобы работали relaxed binding Spring Boot:
+#   SPRING_DATASOURCE_URL      -> spring.datasource.url
+#   INTEGRATION_OWNER_URL      -> integration.owner.url
+
+x-app-common: &app-common
+  restart: unless-stopped
+  init: true
+
+services:
+  wallet-db:
+    image: postgres:18.0
+    container_name: wallet-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: wallet
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: pass
+    ports:
+      - "5433:5432"
+    volumes:
+      # PostgreSQL 18 ждёт монтирование именно на /var/lib/postgresql
+      # (данные лежат в подкаталоге), иначе контейнер считает том «неиспользуемым» и не стартует.
+      - wallet-db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d wallet"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+  owner-db:
+    image: postgres:18.0
+    container_name: owner-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: document
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: pass
+    ports:
+      - "5434:5432"
+    volumes:
+      - owner-db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d document"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+  wallet-app:
+    <<: *app-common
+    build:
+      context: .
+      dockerfile: wallet-service/wallet-service-application/Dockerfile
+    container_name: wallet-app
+    # Между приложениями намеренно нет depends_on: Feign вызывается в момент запроса, а не при старте,
+    # а взаимная зависимость дала бы цикл в графе запуска compose.
+    # Приложение само деградирует, если соседа ещё нет (см. OW-061).
+    depends_on:
+      wallet-db:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://wallet-db:5432/wallet
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: pass
+      INTEGRATION_OWNER_URL: http://owner-app:8084
+    ports:
+      - "8083:8083"
+
+  owner-app:
+    <<: *app-common
+    build:
+      context: .
+      dockerfile: owner-service/owner-application/Dockerfile
+    container_name: owner-app
+    depends_on:
+      owner-db:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://owner-db:5432/document
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: pass
+      INTEGRATION_WALLET_URL: http://wallet-app:8083
+    ports:
+      - "8084:8084"
+
+volumes:
+  wallet-db-data:
+  owner-db-data:

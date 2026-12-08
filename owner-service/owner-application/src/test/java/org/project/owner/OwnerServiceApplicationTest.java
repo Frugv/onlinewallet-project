@@ -1,9 +1,16 @@
 package org.project.owner;
 
-import org.testng.annotations.Test;
+import org.junit.jupiter.api.Test;
 
-//@SpringBootTest
-public class OwnerServiceApplicationTest {
+/**
+ * Смоук-тест модуля.
+ * <p>
+ * {@code @SpringBootTest} намеренно выключен: подъём контекста требует живой PostgreSQL,
+ * а тестовой инфраструктуры (Testcontainers / H2-профиля) в проекте пока нет.
+ * Как только появится тестовый контур — этот тест должен стать полноценной проверкой
+ * загрузки Spring-приложения.
+ */
+class OwnerServiceApplicationTest {
 
     @Test
     void contextLoads() {

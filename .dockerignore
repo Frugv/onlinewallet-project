@@ -1,0 +1,23 @@
+# Контекст сборки — корень репозитория, поэтому игнорируем всё лишнее,
+# иначе каждый COPY тянет гигабайты.
+
+.git
+.gitignore
+.idea
+.vscode
+*.iml
+
+target/
+**/target/
+.flattened-pom.xml
+**/.flattened-pom.xml
+
+*.log
+logs/
+
+docker-compose.yml
+README.md
+**/README.md
+
+.env
+.env.*
