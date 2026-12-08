@@ -134,8 +134,3 @@ java -jar owner-service/owner-application/target/owner-application-0.0.1-SNAPSHO
 Это ожидаемое поведение, а не поломка.
 
 ---
-
-curl -s http://localhost:8083/wallets
-```
-
-`userId` в запросе кошелька — это `id` владельца из ответа `POST /owners`, **не** `authId`.
