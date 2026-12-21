@@ -20,7 +20,6 @@
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 
         <java.version>21</java.version>
-        <!-- release важнее source/target: он ещё и ограничивает JDK API, нельзя случайно вызвать то, чего нет в 21 -->
         <maven.compiler.release>${java.version}</maven.compiler.release>
         <maven.compiler.source>${java.version}</maven.compiler.source>
         <maven.compiler.target>${java.version}</maven.compiler.target>
@@ -160,7 +159,6 @@
                     <configuration>
                         <archive>
                             <manifest>
-                                <!-- mainClass сюда не пишет: исполняемый jar делает spring-boot-maven-plugin:repackage -->
                                 <addDefaultImplementationEntries>true</addDefaultImplementationEntries>
                                 <useUniqueVersions>false</useUniqueVersions>
                             </manifest>
@@ -172,11 +170,6 @@
                     <artifactId>maven-surefire-plugin</artifactId>
                     <version>${maven-surefire-plugin.version}</version>
                 </plugin>
-                <!--
-                    Мы не наследуемся от spring-boot-starter-parent, поэтому repackage нужно объявить самим.
-                    Без него собирается тонкий jar без Main-Class, который нельзя запустить через java -jar.
-                    Версия берётся из spring-boot-dependencies BOM.
-                -->
                 <plugin>
                     <groupId>org.springframework.boot</groupId>
                     <artifactId>spring-boot-maven-plugin</artifactId>
