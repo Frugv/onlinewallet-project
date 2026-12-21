@@ -45,7 +45,7 @@
             <artifactId>spring-cloud-starter-openfeign</artifactId>
         </dependency>
 
-        <!-- Liquibase: миграции схемы. Конфигурация spring.liquibase.* в application.yml без этой зависимости молча игнорируется -->
+        <!-- Liquibase: миграции схемы. -->
         <dependency>
             <groupId>org.liquibase</groupId>
             <artifactId>liquibase-core</artifactId>
